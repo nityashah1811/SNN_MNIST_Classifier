@@ -1,2 +1,5 @@
 data/
 __pycache__/
+hls/snn_prj/
+*.log
+!train.log

@@ -1,0 +1,187 @@
+"""Quantize the trained SNN and export everything Vitis HLS needs.
+
+Writes:
+  hls/snn_config.h      model constants (sizes, fixed-point format, shifts)
+  hls/snn_weights.h     on-chip weights: per-neuron fc1 scales, biases, fc2 weights
+  hls/data/w1_packed.bin  int8 fc1 weights, packed P per 128-bit word (lives in DDR)
+  hls/data/test_*.bin   test images, labels and the expected spike counts for the testbench
+
+It also runs a bit-exact integer model of the HLS kernel on the full MNIST test
+set, so the accuracy it reports is what the FPGA will get.
+"""
+import os
+
+import numpy as np
+import torch
+from torchvision import datasets, transforms
+
+from train import BETA, NUM_STEPS, SNN
+
+# Fixed-point format of the HLS kernel
+P = 16                 # hidden neurons processed in parallel in fc1 (int8 lanes per 128-bit word)
+FRAC = 12              # membrane potentials are int32 with FRAC fractional bits
+THRESH = 1 << FRAC     # snnTorch default threshold = 1.0
+BETA_SHIFT = 15
+BETA_Q = round(BETA * (1 << BETA_SHIFT))
+M1_BITS = 17           # per-neuron fc1 rescale multipliers fit in 17 bits (one DSP)
+N_TB = 200             # test images shipped to the C testbench
+
+OUT_DIR = "hls"
+DATA_DIR = os.path.join(OUT_DIR, "data")
+INT32_MAX = 2**31 - 1
+
+
+def load_test_set():
+    test_set = datasets.MNIST("data", train=False, download=True, transform=transforms.ToTensor())
+    imgs = test_set.data.reshape(-1, 784).numpy().astype(np.uint8)   # raw 0..255 pixels
+    labels = test_set.targets.numpy().astype(np.uint8)
+    return imgs, labels
+
+
+def snntorch_counts(net, imgs):
+    """Output spike counts from the original float snnTorch model."""
+    net.eval()
+    out = []
+    with torch.no_grad():
+        for i in range(0, len(imgs), 1000):
+            x = torch.from_numpy(imgs[i:i + 1000]).float() / 255.0
+            spk_rec, _ = net(x)
+            out.append(spk_rec.sum(0).numpy())
+    return np.concatenate(out).astype(np.int64)
+
+
+def quantize(net):
+    w1 = net.fc1.weight.detach().numpy().astype(np.float64)   # [H, 784]
+    b1 = net.fc1.bias.detach().numpy().astype(np.float64)
+    w2 = net.fc2.weight.detach().numpy().astype(np.float64)   # [10, H]
+    b2 = net.fc2.bias.detach().numpy().astype(np.float64)
+    n_hid = w1.shape[0]
+    n_pad = -(-n_hid // P) * P
+
+    # fc1: symmetric int8 with one scale per hidden neuron
+    s1 = np.abs(w1).max(axis=1) / 127.0
+    s1[s1 == 0] = 1.0
+    w1q = np.clip(np.round(w1 / s1[:, None]), -127, 127).astype(np.int64)
+    # cur1 (Q.FRAC) = (acc * M1) >> SHIFT1 + B1, where acc = sum(w1q * pixel_0_255)
+    real_m1 = s1 / 255.0 * (1 << FRAC)
+    shift1 = int(np.floor(np.log2((2**M1_BITS - 1) / real_m1.max())))
+    m1 = np.round(real_m1 * 2.0**shift1).astype(np.int64)
+    b1q = np.round(b1 * (1 << FRAC)).astype(np.int64)
+
+    # fc2: inputs are 0/1 spikes, so weights go straight into the membrane format (adds only)
+    w2q = np.round(w2.T * (1 << FRAC)).astype(np.int64)        # [H, 10]
+    b2q = np.round(b2 * (1 << FRAC)).astype(np.int64)
+    assert np.abs(w2q).max() < 2**15, "fc2 weights overflow int16"
+
+    pad = n_pad - n_hid  # padded neurons have zero weights and bias, so they never spike
+    q = dict(
+        n_hid=n_hid, n_pad=n_pad, shift1=shift1,
+        w1q=np.pad(w1q, ((0, pad), (0, 0))),
+        m1=np.pad(m1, (0, pad)),
+        b1q=np.pad(b1q, (0, pad)),
+        w2q=np.pad(w2q, ((0, pad), (0, 0))),
+        b2q=b2q,
+    )
+    return q
+
+
+def fixed_forward(q, imgs):
+    """Bit-exact integer model of snn_top(). Returns spike counts and value ranges."""
+    x = imgs.astype(np.float64)
+    # float64 matmuls are exact here: every partial sum stays far below 2**53
+    acc = np.rint(x @ q["w1q"].T.astype(np.float64)).astype(np.int64)
+    cur1 = ((acc * q["m1"]) >> q["shift1"]) + q["b1q"]
+    w2 = q["w2q"].astype(np.float64)
+
+    mem1 = np.zeros_like(cur1)
+    mem2 = np.zeros((len(imgs), 10), dtype=np.int64)
+    counts = np.zeros((len(imgs), 10), dtype=np.int64)
+    peak = max(np.abs(acc).max(), np.abs(cur1).max())
+    for _ in range(NUM_STEPS):
+        # snnTorch Leaky, subtract reset: the reset is decided by the membrane BEFORE the update
+        reset1 = mem1 > THRESH
+        mem1 = ((mem1 * BETA_Q) >> BETA_SHIFT) + cur1 - reset1 * THRESH
+        spk1 = mem1 > THRESH
+        cur2 = np.rint(spk1.astype(np.float64) @ w2).astype(np.int64) + q["b2q"]
+        reset2 = mem2 > THRESH
+        mem2 = ((mem2 * BETA_Q) >> BETA_SHIFT) + cur2 - reset2 * THRESH
+        counts += mem2 > THRESH
+        peak = max(peak, np.abs(mem1).max(), np.abs(cur2).max(), np.abs(mem2).max())
+    return counts, peak
+
+
+def c_array(name, ctype, values, per_line=16):
+    flat = [str(int(v)) for v in np.asarray(values).ravel()]
+    lines = [", ".join(flat[i:i + per_line]) for i in range(0, len(flat), per_line)]
+    return f"static const {ctype} {name} = {{\n    " + ",\n    ".join(lines) + "\n};\n"
+
+
+def write_headers(q):
+    with open(os.path.join(OUT_DIR, "snn_config.h"), "w") as f:
+        f.write(f"""// Generated by export_hls.py -- do not edit by hand.
+#ifndef SNN_CONFIG_H
+#define SNN_CONFIG_H
+
+#define N_IN        784
+#define N_HID       {q['n_hid']}
+#define N_HID_PAD   {q['n_pad']}    // N_HID rounded up to a multiple of P
+#define N_OUT       10
+#define N_STEPS     {NUM_STEPS}
+#define P           {P}      // fc1 lanes: hidden neurons computed in parallel
+#define N_BLOCKS    {q['n_pad'] // P}
+#define W1_WORDS    {q['n_pad'] // P * 784}   // N_BLOCKS * N_IN (literal so pragmas can use it)
+
+#define FRAC        {FRAC}      // membrane fixed point: int32, {FRAC} fractional bits
+#define THRESH      {THRESH}    // 1.0
+#define BETA_Q      {BETA_Q}   // {BETA} * 2^{BETA_SHIFT}
+#define BETA_SHIFT  {BETA_SHIFT}
+#define SHIFT1      {q['shift1']}      // fc1 rescale: cur1 = (acc * M1[i]) >> SHIFT1 + B1[i]
+
+#endif
+""")
+    with open(os.path.join(OUT_DIR, "snn_weights.h"), "w") as f:
+        f.write("// Generated by export_hls.py -- do not edit by hand.\n")
+        f.write("// fc1 int8 weights are not here: they are streamed from DDR (data/w1_packed.bin).\n")
+        f.write("#ifndef SNN_WEIGHTS_H\n#define SNN_WEIGHTS_H\n\n#include \"snn_config.h\"\n\n")
+        f.write(c_array("M1[N_HID_PAD]", "int32_t", q["m1"]))
+        f.write(c_array("B1[N_HID_PAD]", "int32_t", q["b1q"]))
+        f.write(c_array("W2[N_HID_PAD][N_OUT]", "int16_t", q["w2q"], per_line=10))
+        f.write(c_array("B2[N_OUT]", "int32_t", q["b2q"]))
+        f.write("\n#endif\n")
+
+
+def write_data(q, imgs, labels, counts):
+    # Word (b, j) holds W1q[b*P + k][j] in byte k, i.e. bits 8k..8k+7 of the 128-bit word
+    n_blocks = q["n_pad"] // P
+    packed = q["w1q"].reshape(n_blocks, P, 784).transpose(0, 2, 1).astype(np.int8)
+    packed.tofile(os.path.join(DATA_DIR, "w1_packed.bin"))
+    imgs[:N_TB].tofile(os.path.join(DATA_DIR, "test_images.bin"))
+    labels[:N_TB].tofile(os.path.join(DATA_DIR, "test_labels.bin"))
+    counts[:N_TB].astype(np.uint8).tofile(os.path.join(DATA_DIR, "test_expected.bin"))
+
+
+def main():
+    os.makedirs(DATA_DIR, exist_ok=True)
+    net = SNN()
+    net.load_state_dict(torch.load("snn_mnist.pt", map_location="cpu"))
+    imgs, labels = load_test_set()
+
+    ref = snntorch_counts(net, imgs)
+    q = quantize(net)
+    counts, peak = fixed_forward(q, imgs)
+    assert peak < INT32_MAX, f"fixed-point overflow: peak magnitude {peak}"
+
+    ref_pred, fx_pred = ref.argmax(1), counts.argmax(1)
+    print(f"float snnTorch accuracy : {(ref_pred == labels).mean() * 100:.2f}%")
+    print(f"fixed-point accuracy    : {(fx_pred == labels).mean() * 100:.2f}%")
+    print(f"prediction agreement    : {(ref_pred == fx_pred).mean() * 100:.2f}%")
+    print(f"hidden {q['n_hid']} (padded {q['n_pad']}), SHIFT1={q['shift1']}, "
+          f"peak |int| = {peak} ({np.log2(peak):.1f} bits)")
+
+    write_headers(q)
+    write_data(q, imgs, labels, counts)
+    print(f"wrote {OUT_DIR}/snn_config.h, {OUT_DIR}/snn_weights.h and {DATA_DIR}/*.bin")
+
+
+if __name__ == "__main__":
+    main()
