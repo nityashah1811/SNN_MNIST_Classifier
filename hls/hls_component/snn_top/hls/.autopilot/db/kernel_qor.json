@@ -1,0 +1,187 @@
+{
+    "name": "snn_top",
+    "type": "function",
+    "pipelined": "yes",
+    "dataflowed": "no",
+    "original_ti": 75820,
+    "original_tl": 75819,
+    "calculated_ti": -1,
+    "calculated_tl": -1,
+    "assume_ti": -1,
+    "assume_tl": -1,
+    "CIs": [
+        {
+            "ID": 0,
+            "name": "snn_top_Pipeline_LOAD_IMG",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 787,
+            "original_tl": 787,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "LOAD_IMG",
+                    "type": "loop",
+                    "trip_count": 784,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 784,
+                    "original_tl": 786,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 2,
+            "name": "snn_top_Pipeline_INIT_MEM1",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 1010,
+            "original_tl": 1010,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "INIT_MEM1",
+                    "type": "loop",
+                    "trip_count": 1008,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 1008,
+                    "original_tl": 1008,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 1,
+            "name": "snn_top_Pipeline_FC1_BLOCK_FC1_PIXEL",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 49401,
+            "original_tl": 49401,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "FC1_BLOCK_FC1_PIXEL",
+                    "type": "loop",
+                    "trip_count": 49392,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 49392,
+                    "original_tl": 49400,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        },
+        {
+            "ID": 4,
+            "name": "snn_top_Pipeline_WRITE_OUT",
+            "type": "function",
+            "pipelined": "yes",
+            "dataflowed": "no",
+            "original_ti": 12,
+            "original_tl": 12,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [],
+            "loops": [
+                {
+                    "name": "WRITE_OUT",
+                    "type": "loop",
+                    "trip_count": 10,
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 10,
+                    "original_tl": 11,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": []
+                }
+            ]
+        }
+    ],
+    "loops": [
+        {
+            "name": "TIMESTEP",
+            "type": "loop",
+            "trip_count": 25,
+            "pipelined": "no",
+            "dataflowed": "no",
+            "original_ti": 25375,
+            "original_tl": 25375,
+            "calculated_ti": -1,
+            "calculated_tl": -1,
+            "assume_ti": -1,
+            "assume_tl": -1,
+            "CIs": [
+                {
+                    "ID": 3,
+                    "name": "snn_top_Pipeline_HIDDEN",
+                    "type": "function",
+                    "pipelined": "yes",
+                    "dataflowed": "no",
+                    "original_ti": 1012,
+                    "original_tl": 1012,
+                    "calculated_ti": -1,
+                    "calculated_tl": -1,
+                    "assume_ti": -1,
+                    "assume_tl": -1,
+                    "CIs": [],
+                    "loops": [
+                        {
+                            "name": "HIDDEN",
+                            "type": "loop",
+                            "trip_count": 1008,
+                            "pipelined": "yes",
+                            "dataflowed": "no",
+                            "original_ti": 1008,
+                            "original_tl": 1011,
+                            "calculated_ti": -1,
+                            "calculated_tl": -1,
+                            "assume_ti": -1,
+                            "assume_tl": -1,
+                            "CIs": [],
+                            "loops": []
+                        }
+                    ]
+                }
+            ],
+            "loops": []
+        }
+    ]
+}

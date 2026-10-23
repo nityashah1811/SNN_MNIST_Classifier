@@ -1,0 +1,23 @@
+{
+  "0": {
+    "basicblocks": 37,
+    "calls": "",
+    "control_depth": 2,
+    "def_use_depth": 7,
+    "file": "snn.cpp",
+    "fileloc": 22,
+    "instructions": 756,
+    "loads": {
+      "G": 42,
+      "L": 61,
+      "T": 2
+    },
+    "memory_accesses": 73,
+    "name": "snn_top",
+    "stores": {
+      "L": 111,
+      "T": 1
+    },
+    "total_instructions": 756
+  }
+}

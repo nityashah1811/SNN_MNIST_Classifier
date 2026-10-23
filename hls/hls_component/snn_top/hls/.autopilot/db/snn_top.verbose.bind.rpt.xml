@@ -1,0 +1,51 @@
+<profile>
+
+<section name = "Vitis HLS Report for 'snn_top'" level="0">
+<item name = "Date">Thu Oct 22 21:53:45 2026
+</item>
+<item name = "Version">2026.1 (Build 6493734 on Jun 16 2026)</item>
+<item name = "Project">snn_top</item>
+<item name = "Solution">hls</item>
+<item name = "Product family">zynquplus</item>
+<item name = "Target device">xck26-sfvc784-2LV-c</item>
+</section>
+
+<section name = "Performance Estimates" level="0">
+<item name = "Timing">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="4">Clock, Target, Estimated, Uncertainty</keys>
+<column name="ap_clk">4.00 ns, 2.920 ns, 1.08 ns</column>
+</table>
+</item>
+</section>
+</item>
+<item name = "Latency">
+<section name = "" level="1">
+<item name = "Summary"><table name="" hasTotal="0">
+<keys size="8">, min, max, min, max, min, max, Type</keys>
+<column name="">75819, 75819, 0.303 ms, 0.303 ms, 75820, 75820, no</column>
+</table>
+</item>
+<item name = "Detail">
+<section name = "" level="1">
+<item name = "Instance"><table name="" hasTotal="0">
+<keys size="9">Instance, Module, min, max, min, max, min, max, Type</keys>
+<column name="grp_snn_top_Pipeline_LOAD_IMG_fu_476">snn_top_Pipeline_LOAD_IMG, 787, 787, 3.148 us, 3.148 us, 0, 0, loop pipeline stp</column>
+<column name="grp_snn_top_Pipeline_INIT_MEM1_fu_484">snn_top_Pipeline_INIT_MEM1, 1010, 1010, 4.040 us, 4.040 us, 0, 0, loop pipeline stp</column>
+<column name="grp_snn_top_Pipeline_FC1_BLOCK_FC1_PIXEL_fu_489">snn_top_Pipeline_FC1_BLOCK_FC1_PIXEL, 49401, 49401, 0.198 ms, 0.198 ms, 0, 0, loop pipeline stp</column>
+<column name="grp_snn_top_Pipeline_HIDDEN_fu_577">snn_top_Pipeline_HIDDEN, 1012, 1012, 4.048 us, 4.048 us, 0, 0, loop pipeline stp</column>
+<column name="grp_snn_top_Pipeline_WRITE_OUT_fu_628">snn_top_Pipeline_WRITE_OUT, 12, 12, 48.000 ns, 48.000 ns, 0, 0, loop pipeline stp</column>
+</table>
+</item>
+<item name = "Loop"><table name="" hasTotal="0">
+<keys size="8">Loop Name, min, max, Latency, achieved, target, Count, Pipelined</keys>
+<column name="- TIMESTEP">25375, 25375, 1015, -, -, 25, no</column>
+</table>
+</item>
+</section>
+</item>
+</section>
+</item>
+</section>
+</profile>

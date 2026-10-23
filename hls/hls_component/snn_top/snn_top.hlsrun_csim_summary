@@ -1,0 +1,156 @@
+<ENTRY>
+{
+ "thisFile": "C:/Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component\\snn_top\\snn_top.hlsrun_csim_summary",
+ "connectId": "",
+ "serverToken": "",
+ "timestamp": "0"
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_CmdStep",
+ "dateTimestamp": "10/22/26 21:51:09",
+ "timestampMillis": "1792731069775",
+ "buildStep": {
+  "cmdId": "5aa5778f-d8b7-4ace-877d-9a950c9a117c",
+  "name": "vitis-run",
+  "logFile": "C:/Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component\\snn_top\\logs\\snn_top.steps.log",
+  "commandLine": "C:/AMDDesignToolsREAL/2026.1/Vitis/bin/unwrapped/win64.o/vitis-run.exe  --mode hls --csim --config C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component\\hls_config.cfg --work_dir snn_top ",
+  "args": [
+   "--mode",
+   "hls",
+   "--csim",
+   "--config",
+   "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component\\hls_config.cfg",
+   "--work_dir",
+   "snn_top"
+  ],
+  "iniFiles": [],
+  "cwd": "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "10/22/26 21:51:09",
+ "timestampMillis": "1792731069776",
+ "status": {
+  "cmdId": "5aa5778f-d8b7-4ace-877d-9a950c9a117c",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_FlowMetaData",
+ "dateTimestamp": "10/22/26 21:51:20",
+ "timestampMillis": "1792731080530",
+ "buildSummary": {
+  "hardwarePlatform": "",
+  "hardwareDsa": "",
+  "platformDirectory": "",
+  "runtime": "",
+  "systemConfig": "",
+  "flow": "BF_RUN",
+  "target": "TT_HLS_C_SIM",
+  "kernels": [
+   {
+    "base": {
+     "type": "KERNEL",
+     "name": "snn_top",
+     "file": "",
+     "reports": [],
+     "uuid": ""
+    },
+    "sources": [
+     "C:/Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\snn.cpp"
+    ],
+    "psSources": [],
+    "cuNames": [],
+    "type": "HLS",
+    "frequency": 0,
+    "freqUnits": ""
+   }
+  ],
+  "toolVersion": "2026.1"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_SubCmdStep",
+ "dateTimestamp": "10/22/26 21:51:20",
+ "timestampMillis": "1792731080533",
+ "buildStep": {
+  "cmdId": "2f58219f-22a8-486d-9039-a608380821e0",
+  "name": "",
+  "logFile": "C:/Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component\\snn_top\\hls\\hls.log",
+  "commandLine": "",
+  "args": [],
+  "iniFiles": [],
+  "cwd": "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "10/22/26 21:51:20",
+ "timestampMillis": "1792731080534",
+ "status": {
+  "cmdId": "2f58219f-22a8-486d-9039-a608380821e0",
+  "state": "CS_RUNNING"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "10/22/26 21:52:08",
+ "timestampMillis": "1792731128945",
+ "status": {
+  "cmdId": "2f58219f-22a8-486d-9039-a608380821e0",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Status",
+ "dateTimestamp": "10/22/26 21:52:09",
+ "timestampMillis": "1792731129162",
+ "status": {
+  "cmdId": "5aa5778f-d8b7-4ace-877d-9a950c9a117c",
+  "state": "CS_PASSED"
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "10/22/26 21:52:09",
+ "timestampMillis": "1792731129164",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "HTML",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>
+<ENTRY>
+{
+ "type": "ET_Report",
+ "dateTimestamp": "10/22/26 21:52:09",
+ "timestampMillis": "1792731129165",
+ "report": {
+  "path": "",
+  "name": "",
+  "fileType": "BINARY_PROTOBUF",
+  "reportType": "GLOBAL_RULECHECK_GUIDANCE",
+  "cmdId": ""
+ }
+}
+</ENTRY>

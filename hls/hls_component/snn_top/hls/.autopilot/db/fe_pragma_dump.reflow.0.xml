@@ -1,0 +1,36 @@
+<pragmas>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, true>::ap_int_base" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<8, true>::operator long long" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<128, false>::ap_range_ref" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_range_ref<128, false>::get" off="0" region="0" recursive="0"/>
+<pragma file="../snn.cpp" line="126" pragmaType="pipeline" parentfunction="snn_top" off="0" ii="1" rewind="0" style=""/>
+<pragma file="../snn.cpp" line="96" pragmaType="unroll" parentfunction="snn_top" factor="-1" skip_exit_check="0"/>
+<pragma file="../snn.cpp" line="103" pragmaType="pipeline" parentfunction="snn_top" off="0" ii="1" rewind="0" style=""/>
+<pragma file="../snn.cpp" line="117" pragmaType="unroll" parentfunction="snn_top" factor="-1" skip_exit_check="0"/>
+<pragma file="../snn.cpp" line="109" pragmaType="unroll" parentfunction="snn_top" factor="-1" skip_exit_check="0"/>
+<pragma file="../snn.cpp" line="85" pragmaType="unroll" parentfunction="snn_top" factor="-1" skip_exit_check="0"/>
+<pragma file="../snn.cpp" line="76" pragmaType="pipeline" parentfunction="snn_top" off="0" ii="1" rewind="0" style=""/>
+<pragma file="../snn.cpp" line="52" pragmaType="unroll" parentfunction="snn_top" factor="-1" skip_exit_check="0"/>
+<pragma file="../snn.cpp" line="57" pragmaType="pipeline" parentfunction="snn_top" off="0" ii="1" rewind="0" style=""/>
+<pragma file="../snn.cpp" line="68" pragmaType="unroll" parentfunction="snn_top" factor="-1" skip_exit_check="0"/>
+<pragma file="../snn.cpp" line="61" pragmaType="unroll" parentfunction="snn_top" factor="-1" skip_exit_check="0"/>
+<pragma file="../snn.cpp" line="42" pragmaType="pipeline" parentfunction="snn_top" off="0" ii="1" rewind="0" style=""/>
+<pragma file="../snn.cpp" line="23" pragmaType="interface" parentfunction="snn_top" mode="m_axi" port="w1" bundle="gmem0" offset="slave" name="" depth="49392" num_read_outstanding="8" num_write_outstanding="-1" max_burst_read_length="256" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="../snn.cpp" line="24" pragmaType="interface" parentfunction="snn_top" mode="m_axi" port="img" bundle="gmem1" offset="slave" name="" depth="784" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="../snn.cpp" line="25" pragmaType="interface" parentfunction="snn_top" mode="m_axi" port="counts" bundle="gmem1" offset="slave" name="" depth="10" num_read_outstanding="-1" num_write_outstanding="-1" max_burst_read_length="-1" max_burst_write_length="-1" latency="-1" max_widen_bitwidth="-1" channel=""/>
+<pragma file="../snn.cpp" line="26" pragmaType="interface" parentfunction="snn_top" mode="s_axilite" port="w1" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="../snn.cpp" line="27" pragmaType="interface" parentfunction="snn_top" mode="s_axilite" port="img" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="../snn.cpp" line="28" pragmaType="interface" parentfunction="snn_top" mode="s_axilite" port="counts" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="../snn.cpp" line="29" pragmaType="interface" parentfunction="snn_top" mode="s_axilite" port="" bundle="" offset="-1" name="" clock="" impl="" register="0"/>
+<pragma file="../snn.cpp" line="31" pragmaType="array_partition" parentfunction="snn_top" dim="1" factor="16" mode="cyclic" dynamic="0" variable="_ZL2M1"/>
+<pragma file="../snn.cpp" line="32" pragmaType="array_partition" parentfunction="snn_top" dim="1" factor="16" mode="cyclic" dynamic="0" variable="_ZL2B1"/>
+<pragma file="../snn.cpp" line="33" pragmaType="array_partition" parentfunction="snn_top" dim="2" factor="0" mode="complete" dynamic="0" variable="_ZL2W2"/>
+<pragma file="../snn.cpp" line="38" pragmaType="array_partition" parentfunction="snn_top" dim="1" factor="16" mode="cyclic" dynamic="0" variable="cur1"/>
+<pragma file="../snn.cpp" line="50" pragmaType="array_partition" parentfunction="snn_top" dim="1" factor="0" mode="complete" dynamic="0" variable="acc"/>
+<pragma file="../snn.cpp" line="82" pragmaType="array_partition" parentfunction="snn_top" dim="1" factor="0" mode="complete" dynamic="0" variable="mem2"/>
+<pragma file="../snn.cpp" line="83" pragmaType="array_partition" parentfunction="snn_top" dim="1" factor="0" mode="complete" dynamic="0" variable="cnt"/>
+<pragma file="../snn.cpp" line="94" pragmaType="array_partition" parentfunction="snn_top" dim="1" factor="0" mode="complete" dynamic="0" variable="cur2"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int<8>::ap_int" off="0" region="0" recursive="0"/>
+<pragma file="../snn.cpp" line="15" pragmaType="inline" parentfunction="lif_update" off="0" region="0" recursive="0"/>
+<pragma file="" line="0" pragmaType="inline" parentfunction="ap_int_base<128, false>::range" off="0" region="0" recursive="0"/>
+</pragmas>

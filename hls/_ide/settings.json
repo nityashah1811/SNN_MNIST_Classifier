@@ -1,0 +1,7 @@
+{
+    "clangd.fallbackFlags": [
+        "-IC:\\AMDDesignToolsREAL\\2026.1\\Vitis\\include",
+        "-IC:\\AMDDesignToolsREAL\\2026.1\\Vitis\\include\\etc",
+        "-IC:\\AMDDesignToolsREAL\\2026.1\\Vitis\\win64\\tools\\auto_cc\\include"
+    ]
+}

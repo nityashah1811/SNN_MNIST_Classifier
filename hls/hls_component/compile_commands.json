@@ -1,0 +1,27 @@
+[
+  {
+    "directory": "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component",
+    "arguments": [
+      "C:\\AMDDesignToolsREAL\\2026.1\\Vitis\\win64\\tools\\clang-16\\bin\\clang++.exe",
+      "--sysroot=C:\\AMDDesignToolsREAL\\2026.1\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls",
+      "-hls-syn-headers-dir=C:\\AMDDesignToolsREAL\\2026.1\\Vitis\\common\\technology\\autopilot",
+      "-fhlstoplevel=snn_top",
+      "-c",
+      "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\snn.cpp"
+    ],
+    "file": "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\snn.cpp"
+  },
+  {
+    "directory": "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\hls_component",
+    "arguments": [
+      "C:\\AMDDesignToolsREAL\\2026.1\\Vitis\\win64\\tools\\clang-16\\bin\\clang++.exe",
+      "--sysroot=C:\\AMDDesignToolsREAL\\2026.1\\Vitis\\tps\\mingw\\10.0.0\\win64.o\\nt",
+      "-fhls-tb",
+      "-hls-sim-headers-dir=C:\\AMDDesignToolsREAL\\2026.1\\Vitis\\include",
+      "-c",
+      "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\tb.cpp"
+    ],
+    "file": "C:\\Users\\nitya\\Downloads\\SNN_MNIST_Classifier\\hls\\tb.cpp"
+  }
+]
